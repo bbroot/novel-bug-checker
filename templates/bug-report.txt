@@ -6,7 +6,7 @@ bug-report.txt - 小说Bug修复Skill错误报告文件
 
 生成时间: 2026-04-14 星期二 15:30:45
 报告版本: 2.0.0
-分析工具: rhythm-analyzer.py v2.0.0
+分析工具: rhythm-analyzer.py v2.2.0
 小说文件: example_novel.txt
 小说类型: 玄幻
 
@@ -16,7 +16,7 @@ bug-report.txt - 小说Bug修复Skill错误报告文件
 
 [SYSTEM PROPERTIES]
 -------------------
-小说分析系统版本: NovelBugFixSkill v2.0.0
+小说分析系统版本: NovelBugFixSkill v2.2.0
 Python版本: 3.9.0
 操作系统: Windows 11 / Linux Ubuntu 22.04
 处理器架构: x86_64
@@ -682,7 +682,7 @@ class BugReportGenerator:
         content = [
             "[SYSTEM PROPERTIES]",
             "-------------------",
-            f"小说分析系统版本: NovelBugFixSkill v2.0.0",
+            f"小说分析系统版本: NovelBugFixSkill v2.2.0",
             f"Python版本: {sys.version}",
             f"操作系统: {os.name}",
             f"生成时间: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
@@ -763,7 +763,7 @@ class BugReportGenerator:
             "",
             f"生成时间: {datetime.datetime.now().strftime('%Y-%m-%d 星期%w %H:%M:%S')}",
             f"报告版本: 2.0.0",
-            f"分析工具: rhythm-analyzer.py v2.0.0",
+            f"分析工具: rhythm-analyzer.py v2.2.0",
             ""
         ]
         

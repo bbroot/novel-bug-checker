@@ -5,7 +5,7 @@
 > 专业级中文小说叙事质量检测工具，定位逻辑漏洞、角色不一致、节奏问题与叙事 Bug，输出分级报告与可落地修复建议。
 > **v2 增强：可直接消费 novel-master 的分布式状态（NCG + 角色子进程），做更高精度的 OOC / 设定崩坏反向校验。**
 >
-> 📦 **v2.0.0 完整源码已发布在 GitHub：**[`bbroot/novel-bug-checker`](https://github.com/bbroot/novel-bug-checker)。ClawHub 市场页为 v1 入口，v2 内容请从 GitHub 获取与安装。
+> 📦 **v2.2.0 完整源码已发布在 GitHub：**[`bbroot/novel-bug-checker`](https://github.com/bbroot/novel-bug-checker)。ClawHub 市场页为 v1 入口，v2 内容请从 GitHub 获取与安装。
 
 <p align="center">
   <picture>
@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://clawhub.ai/bbroot/skills/novel-bug-checker"><img src="https://img.shields.io/badge/ClawHub-marketplace-7b2ff7?style=flat-square" alt="ClawHub"></a>
-  <a href="https://github.com/bbroot/novel-bug-checker"><img src="https://img.shields.io/badge/GitHub-v2.0.0-2ea44f?style=flat-square" alt="GitHub"></a>
+  <a href="https://github.com/bbroot/novel-bug-checker"><img src="https://img.shields.io/badge/GitHub-v2.2.0-2ea44f?style=flat-square" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT"></a>  <a href="#-小说创作三件套"><img src="https://img.shields.io/badge/套装-小说创作三件套-Purple?style=flat-square" alt="trio"></a>
 
   <a href="#v2-增强联动-novel-master"><img src="https://img.shields.io/badge/联动-novel--master-Purple?style=flat-square" alt="linked"></a>
@@ -93,9 +93,11 @@ clawhub install novel-bug-checker
 
 ```bash
 pip install jieba
+# 命令行脚本模式（可选，进阶分析）需要：
+pip install pandas numpy scipy scikit-learn networkx matplotlib textblob python-dotenv
 ```
 
-> 仅依赖 `jieba`（中文分词），轻量无需重型 NLP 库。
+> 默认对话式检查仅依赖 `jieba`（轻量）。`scripts/` 下的命令行分析脚本为可选进阶模式，需要上列重型库。
 
 ### 开始检查
 
@@ -107,8 +109,8 @@ AI 将自动执行：读取文本 → 逻辑分析 → 角色一致性检查 →
 
 ```bash
 # 版本一致性 + 因果伏笔流（需 novel-master 脚本存在）
-python ~/.qclaw/skills/novel-master/scripts/auditor.py check-version <书名>
-python ~/.qclaw/skills/novel-master/scripts/ncg.py view <书名> causal
+python <AGENT_SKILLS_DIR>/novel-master/scripts/auditor.py check-version <书名>  # AGENT_SKILLS_DIR 见 INSTALL.md
+python <AGENT_SKILLS_DIR>/novel-master/scripts/ncg.py view <书名> causal
 ```
 
 ### 命令行模式（v1，可选）

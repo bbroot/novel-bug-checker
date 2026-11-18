@@ -16,12 +16,14 @@
 </p>
 
 <p align="center">
-  <a href="https://clawhub.ai/USER/skills/novel-bug-checker"><img src="https://img.shields.io/badge/ClawHub-v1.0.0-7b2ff7?style=flat-square" alt="ClawHub"></a>
-  <a href="https://github.com/USER/novel-bug-checker"><img src="https://img.shields.io/badge/GitHub-open-2ea44f?style=flat-square" alt="GitHub"></a>
+  <a href="https://clawhub.ai/bbroot/skills/novel-bug-checker"><img src="https://img.shields.io/badge/ClawHub-v2.2.0-7b2ff7?style=flat-square" alt="ClawHub"></a>
+  <a href="https://github.com/bbroot/novel-bug-checker"><img src="https://img.shields.io/badge/GitHub-open-2ea44f?style=flat-square" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT"></a>
 </p>
 
 ---
+
+> 📖 **多平台安装**（WorkBuddy / 豆包工作 / Claude Code / Cursor / CodeBuddy）见 [INSTALL.md](INSTALL.md)
 
 ## 🌟 Why novel-bug-checker?
 

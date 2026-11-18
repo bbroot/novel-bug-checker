@@ -8,7 +8,7 @@ summary-report.txt - 小说Bug修复Skill总结报告
 报告生成时间: 2026-04-14 星期二 17:30:45
 报告周期: 2026-04-07 至 2026-04-14
 报告版本: 3.0.0
-分析工具: novel-bug-fixer.py v3.0.0
+分析工具: novel-bug-fixer.py v2.2.0
 修复小说: example_novel.txt (玄幻类型，24章，125487字)
 修复负责人: 小说Bug修复Skill系统
 

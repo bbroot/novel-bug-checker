@@ -38,7 +38,7 @@ Mitigation: Review output locations, avoid providing real system logs or environ
 **Other Properties Related to Output:** [Reports may include severity levels, issue locations, root-cause analysis, at least three repair options per bug, and validation notes for revised text.] <br>
 
 ## Skill Version(s): <br>
-1.0.1 (source: server release metadata) <br>
+2.2.0 (source: GitHub release metadata) <br>
 
 ## Ethical Considerations: <br>
 Users should evaluate whether this skill is appropriate for their environment, review any generated or modified files before relying on them, and apply their organization's safety, security, and compliance requirements before deployment. <br>

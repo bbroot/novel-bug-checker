@@ -7,7 +7,7 @@ repair-suggestions.txt - 小说Bug修复Skill修复建议文件
 
 生成时间: 2026-04-14 星期二 16:45:30
 报告版本: 2.1.0
-修复工具: novel-bug-fixer.py v2.1.0
+修复工具: novel-bug-fixer.py v2.2.0
 小说文件: example_novel.txt
 小说类型: 玄幻
 修复优先级: 高

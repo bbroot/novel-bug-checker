@@ -53,7 +53,10 @@ try:
     import matplotlib.pyplot as plt
     from matplotlib import cm
     from textblob import TextBlob
-    from textblob.translate import Translator
+    try:
+        from textblob.translate import Translator  # 旧版 textblob
+    except ImportError:
+        Translator = None  # 新版 textblob 已移除，翻译功能降级为可选
 except ImportError as e:
     print(f"缺少必要的依赖库: {e}")
     print("请运行: pip install pandas numpy scipy jieba matplotlib textblob")

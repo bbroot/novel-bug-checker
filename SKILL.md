@@ -1,5 +1,6 @@
 ---
 name: novel-bug-checker
+version: 2.2.0
 description: "小说Bug检查专家。检查小说中的逻辑漏洞、角色不一致、节奏问题或叙事Bug，提供分级报告和修复建议。Keywords: 小说检查, bug检查, 逻辑漏洞, 角色一致性, 节奏分析, 叙事质量, 小说纠错."
 metadata: {"openclaw": {"emoji": "🔍"}}
 ---
@@ -189,7 +190,7 @@ python scripts/rhythm-analyzer.py <文件路径> [-g <类型>] [-o <输出文件
 
 ## v2 增强：基于分布式状态的反向校验
 
-> 当被检查的作品由 **novel-master v2 架构**创作（存在 `~/.qclaw/workspace/novels/<书名>/tracker/ncg.json`
+> 当被检查的作品由 **novel-master v2 架构**创作（存在 `novels/<书名>/tracker/ncg.json（由 NOVELS_ROOT 指定）`
 > 与 `settings/characters/*/state.json`）时，bug-checker 可直接消费这些产物，做**更高精度的定向排查**：
 
 1. **OOC 检测**：拿正文里的角色言行，对照其 `state.json` 的 `cognitive_bias_pack` 与 `relationships`，
@@ -200,8 +201,8 @@ python scripts/rhythm-analyzer.py <文件路径> [-g <类型>] [-o <输出文件
 
 **v2 联动命令**（需 novel-master 脚本存在）：
 ```bash
-python ~/.qclaw/skills/novel-master/scripts/auditor.py check-version <书名>
-python ~/.qclaw/skills/novel-master/scripts/ncg.py view <书名> causal
+python <AGENT_SKILLS_DIR>/novel-master/scripts/auditor.py check-version <书名>  # AGENT_SKILLS_DIR 见 INSTALL.md
+python <AGENT_SKILLS_DIR>/novel-master/scripts/ncg.py view <书名> causal
 ```
 
 > 若作品并非 v2 架构（无 ncg.json），则回落到 v1 的 `logic/consistency/rhythm` 三脚本分析，不受影响。
