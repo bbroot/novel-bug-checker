@@ -252,9 +252,9 @@ class NovelLogicAnalyzer:
         
         # 使用正则表达式匹配章节标题
         chapter_patterns = [
-            r'第[零一二三四五六七八九十百千万\d]+章[：:]?\s*(.*?)\n',
-            r'Chapter\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)\n',
-            r'CHAPTER\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)\n',
+            r'第[零一二三四五六七八九十百千万\d]+章[：:]?\s*(.*?)$',
+            r'Chapter\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)$',
+            r'CHAPTER\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)$',
             r'^\s*(\d+)\.\s+(.*?)$',
         ]
         
@@ -402,6 +402,17 @@ class NovelLogicAnalyzer:
                         all_nodes[node_id] = node
                         node_counter += 1
                 
+                # 提取能力/设定节点（死锁检测依赖这两类，此前从不创建）
+                for kind in ("ability", "knowledge"):
+                    for pattern in node_patterns.get(kind, []):
+                        for match in re.findall(rf'{pattern} ([^，。！？]+)', paragraph):
+                            node_id = f"{kind}_{node_counter:04d}"
+                            all_nodes[node_id] = LogicNode(
+                                node_id=node_id, node_type=kind, description=match,
+                                chapter=chapter_num, paragraph=para_num,
+                                dependencies=[], dependents=[], confidence=0.6)
+                            node_counter += 1
+
                 # 提取物品节点
                 for pattern in node_patterns["item"]:
                     matches = re.findall(rf'{pattern} ([^，。！？]+)', paragraph)
@@ -741,9 +752,10 @@ class NovelLogicAnalyzer:
         return list(set(dependencies))  # 去重
     
     def _find_node_by_description(self, description: str) -> Optional[LogicNode]:
-        """根据描述查找节点"""
+        """根据描述查找节点（剥离 角色:/物品:/能力: 前缀后再匹配）"""
+        key = re.sub(r'^(角色|物品|能力|知识):', '', description)
         for node_id, node in self.logic_nodes.items():
-            if description in node.description:
+            if key and key in node.description:
                 return node
         return None
     
@@ -1214,7 +1226,7 @@ def main():
             
             # 导出问题数据（如果指定）
             if args.export_json:
-                issues = [LogicIssue(**issue_dict) for issue_dict in result['issues']]
+                issues = result['issues']  # 已是 to_dict() 后的纯字典，重建 dataclass 会破坏枚举类型
                 json_file = analyzer.export_issues_to_json(issues, args.export_json)
                 print(f"问题数据已导出到: {json_file}")
             

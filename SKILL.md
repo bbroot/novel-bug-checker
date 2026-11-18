@@ -27,10 +27,14 @@ metadata: {"openclaw": {"emoji": "🔍"}}
 ## 前置条件
 
 ```bash
+# 对话式检查（默认工作流）只需：
 pip install jieba
+
+# scripts/ 下的命令行分析脚本为可选进阶模式，需完整依赖：
+pip install pandas numpy scipy scikit-learn networkx matplotlib textblob python-dotenv
 ```
 
-> ⚠️ 首次使用前请确认依赖已安装，否则脚本将无法运行。仅依赖 `jieba`（中文分词），无需重型NLP库。
+> ⚠️ 首次使用前请确认依赖已安装。默认对话式检查仅用 `jieba`；若要直接运行 `scripts/` 下的分析脚本，必须安装上列完整依赖，否则脚本会在导入阶段退出。
 
 ## 核心能力
 
@@ -195,7 +199,7 @@ python scripts/rhythm-analyzer.py <文件路径> [-g <类型>] [-o <输出文件
 
 1. **OOC 检测**：拿正文里的角色言行，对照其 `state.json` 的 `cognitive_bias_pack` 与 `relationships`，
    发现「角色突然说出了不属于自己偏差包的话 / 与关系网矛盾的行为」→ 直接定位 OOC 行。
-2. **地理/时间穿越**：对照 NCG 节点的 `location` 与章节号，标出无过渡的位移（与 auditor 门禁互补，做二次把关）。
+2. **地理/时间穿越**：对照角色 `settings/characters/<角色>/state.json` 的 `location` 与其 `snapshots[].state.location`（NCG 节点本身不含 location 字段），标出无过渡的位移（与 auditor 门禁互补，做二次把关）。
 3. **伏笔断裂**：对照 `ncg.json` 的 `伏笔`/`因果` 标签节点与 `foreshadowing.json`，找出「埋了没收」或「收得不在窗口」。
 4. **版本回退告警**：调用 `auditor.py check-version <书名>`，把角色状态版本异常列入 🔴 致命级。
 

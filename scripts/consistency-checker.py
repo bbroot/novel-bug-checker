@@ -239,9 +239,9 @@ class NovelConsistencyChecker:
         # 使用正则表达式匹配章节标题
         # 支持多种格式: 第X章、Chapter X、CHAPTER X等
         chapter_patterns = [
-            r'第[零一二三四五六七八九十百千万\d]+章[：:]?\s*(.*?)\n',
-            r'Chapter\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)\n',
-            r'CHAPTER\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)\n',
+            r'第[零一二三四五六七八九十百千万\d]+章[：:]?\s*(.*?)$',
+            r'Chapter\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)$',
+            r'CHAPTER\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)$',
             r'^\s*(\d+)\.\s+(.*?)$',  # 数字编号格式
         ]
         
@@ -870,8 +870,11 @@ class NovelConsistencyChecker:
             return 0.0
         
         # 简单基于词频的相似度计算
-        words1 = set(re.findall(r'[\u4e00-\u9fa5]+', text1))
-        words2 = set(re.findall(r'[\u4e00-\u9fa5]+', text2))
+        # 中文用字符 bigram，避免整句被当成一个词导致相似度恒 0
+        def _bigrams(t):
+            chars = re.findall(r'[\u4e00-\u9fa5]', t)
+            return set(zip(chars, chars[1:])) or set(chars)
+        words1, words2 = _bigrams(text1), _bigrams(text2)
         
         if not words1 or not words2:
             return 0.0
@@ -1238,7 +1241,7 @@ def main():
             
             # 导出问题数据（如果指定）
             if args.export_json:
-                issues = [ConsistencyIssue(**issue_dict) for issue_dict in result['issues']]
+                issues = result['issues']  # 已是 to_dict() 后的纯字典，重建 dataclass 会破坏枚举类型
                 json_file = checker.export_issues_to_json(issues, args.export_json)
                 print(f"问题数据已导出到: {json_file}")
             

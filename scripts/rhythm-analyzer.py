@@ -349,9 +349,9 @@ class NovelRhythmAnalyzer:
         
         # 使用正则表达式匹配章节标题
         chapter_patterns = [
-            r'第[零一二三四五六七八九十百千万\d]+章[：:]?\s*(.*?)\n',
-            r'Chapter\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)\n',
-            r'CHAPTER\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)\n',
+            r'第[零一二三四五六七八九十百千万\d]+章[：:]?\s*(.*?)$',
+            r'Chapter\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)$',
+            r'CHAPTER\s+[\dIVXLCDM]+\s*[:：]?\s*(.*?)$',
             r'^\s*(\d+)\.\s+(.*?)$',
         ]
         
@@ -1297,11 +1297,11 @@ class NovelRhythmAnalyzer:
             return "未知位置"
         
         # 只取第一个集群的位置
-        first_cluster = clusters
+        first_cluster = clusters[0] if clusters else []
         if not first_cluster:
             return "未知位置"
         
-        first_idx = first_cluster
+        first_idx = first_cluster[0] if first_cluster else 0
         last_idx = first_cluster[-1]
         
         if first_idx < len(segments) and last_idx < len(segments):
@@ -1930,6 +1930,8 @@ def main():
     try:
         # 创建分析器实例
         analyzer = NovelRhythmAnalyzer(args.config)
+        # 可视化默认关闭，仅 --visualize 时生成（避免无图形环境额外失败与意外文件）
+        analyzer.config["visualization_enabled"] = bool(getattr(args, "visualize", False))
         
         # 运行全面分析
         print(f"开始分析小说: {args.novel_file}")
