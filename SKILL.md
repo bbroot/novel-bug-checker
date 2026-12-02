@@ -3,6 +3,10 @@ name: novel-bug-checker
 version: 2.2.0
 description: "小说Bug检查专家。检查小说中的逻辑漏洞、角色不一致、节奏问题或叙事Bug，提供分级报告和修复建议。Keywords: 小说检查, bug检查, 逻辑漏洞, 角色一致性, 节奏分析, 叙事质量, 小说纠错."
 metadata: {"openclaw": {"emoji": "🔍"}}
+display_name: "小说Bug检查专家"
+display_name_en: "Novel Bug Checker"
+description_zh: "检查小说中的逻辑漏洞、角色不一致、节奏问题与叙事 Bug，提供分级报告和修复建议。"
+description_en: "Detects logical flaws, character inconsistencies, pacing issues and narrative bugs in novels, with graded reports and repair suggestions."
 ---
 
 # 小说Bug检查专家
